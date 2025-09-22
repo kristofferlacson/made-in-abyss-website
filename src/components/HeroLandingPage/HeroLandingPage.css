@@ -1,0 +1,611 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=MedievalSharp&family=Raleway:wght@400;500;600&display=swap');
+:root {
+  --parchment: #f2e6c9;
+  --parchment-dark: #d6c9a5;
+  --parchment-darker: #b8a88a;
+  --ink: #3a2c1e;
+  --ink-dark: #2a1c17;
+  --ink-faded: #5a4a3a;
+  --stain: #d7c69c;
+  --gold: #d4b16a;
+  --teal: #5a7d7e;
+  --deep-teal: #4a6d6e;
+  --coral: #c94c4c;
+  --button-primary: #a17e3d;
+  --button-secondary: #8a6d3b;
+  --button-gold: #d4b16a;
+  --button-gold-dark: #b8975f;
+  --abyss-blue: #3a5f73;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  color: var(--ink);
+  background: black;
+  overflow-x: hidden;
+}
+
+.landing {
+  min-height: 100vh;
+  min-width: 100vw;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.landing-content {
+  max-width: 900px;
+  width: 85%;
+  padding: 30px 40px;
+  z-index: 10;
+  background: var(--parchment);
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(58, 44, 30, 0.25), 
+              0 5px 15px rgba(58, 44, 30, 0.22),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  border: 1px solid var(--parchment-darker);
+  transform: translateY(50px);
+  opacity: 0;
+  animation: fadeInUp 1.5s ease forwards 0.5s;
+}
+
+/* Parchment texture */
+.parchment-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23d6c9a5" stroke="%23b8a88a" stroke-width="0.5" x="0" y="0" width="100" height="100"/></svg>'),
+    radial-gradient(ellipse at 20% 40%, rgba(215, 198, 156, 0.3) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 60%, rgba(215, 198, 156, 0.2) 0%, transparent 40%),
+    radial-gradient(ellipse at 40% 80%, rgba(215, 198, 156, 0.25) 0%, transparent 40%);
+  background-size: 30px 30px, 200px 200px, 200px 200px, 200px 200px;
+  opacity: 0.9;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Map stains for aged effect */
+.map-stains::before,
+.map-stains::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+  background: var(--stain);
+  pointer-events: none;
+}
+
+.map-stains::before {
+  width: 120px;
+  height: 120px;
+  top: 40px;
+  right: 30px;
+  background: radial-gradient(circle, var(--stain) 0%, transparent 70%);
+}
+
+.map-stains::after {
+  width: 80px;
+  height: 80px;
+  bottom: 60px;
+  left: 40px;
+  background: radial-gradient(circle, var(--stain) 0%, transparent 70%);
+}
+
+.landing-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 3.8rem;
+  margin-bottom: 0.4rem;
+   margin-top: 1rem;
+  color: var(--ink-dark);
+  text-shadow: 3px 3px 6px rgba(58, 44, 30, 0.3);
+  position: relative;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.landing-subtitle {
+  font-family: 'MedievalSharp', cursive;
+  font-size: 1.9rem;
+  color: var(--abyss-blue);
+  margin-bottom: 1.2rem;
+  position: relative;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(58, 44, 30, 0.2);
+}
+
+.landing-description {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  color: var(--ink-dark);
+  position: relative;
+  font-weight: 500;
+}
+
+/* Expedition Checklist */
+.expedition-checklist {
+  background: rgba(214, 201, 165, 0.6);
+  border: 1px solid var(--parchment-darker);
+  border-radius: 8px;
+  padding: 18px;
+  margin: 20px 0;
+  text-align: left;
+  position: relative;
+  box-shadow: inset 0 0 10px rgba(184, 168, 138, 0.3);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 30px;
+}
+
+.checklist-title {
+  font-family: 'Cinzel Decorative', cursive;
+  color: var(--ink-dark);
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--parchment-darker);
+  padding-bottom: 8px;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  grid-column: span 2;
+  text-align: center;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  color: var(--ink-dark);
+  font-weight: 500;
+}
+
+.checklist-icon {
+  margin-right: 12px;
+  color: var(--deep-teal);
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+  opacity: 1;
+}
+
+.expedition-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  background: var(--button-primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(58, 44, 30, 0.3),
+              0 2px 4px rgba(58, 44, 30, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  font-family: 'Raleway', sans-serif;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.expedition-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.expedition-button:hover::after {
+  left: 100%;
+}
+
+.expedition-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(58, 44, 30, 0.4),
+              0 3px 6px rgba(58, 44, 30, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: var(--button-secondary);
+  color: white;
+}
+
+.expedition-button.map {
+  background: var(--button-gold);
+  color: var(--ink-dark);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.expedition-button.map:hover {
+  background: var(--button-gold-dark);
+}
+
+.button-icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+/* Map Modal */
+.map-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-modal.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.map-content {
+  background: var(--parchment);
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 90%;
+  max-height: 90%;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--parchment-darker);
+}
+
+.map-image {
+  max-width: 100%;
+  max-height: 80vh;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.close-map {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 40px;
+  height: 40px;
+  background: var(--coral);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.close-map:hover {
+  transform: scale(1.1);
+  background: #b33c3c;
+}
+
+@keyframes fadeInUp {
+  from {
+      transform: translateY(50px);
+      opacity: 0;
+  }
+  to {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+  }
+  to {
+      opacity: 1;
+  }
+}
+
+/* Scroll down indicator */
+.scroll-down {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--deep-teal);
+  font-size: 2.2rem;
+  animation: bounce 2s infinite;
+  z-index: 10;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+      transform: translateX(-50%) translateY(0);
+  }
+  40% {
+      transform: translateX(-50%) translateY(-20px);
+  }
+  60% {
+      transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .landing-content {
+      padding: 25px 25px;
+      max-width: 75%;
+      margin: 0 10px;
+  }
+  
+  .landing-title {
+      font-size: 2rem;
+  }
+
+  .landing-subtitle {
+      font-size: 1.3rem;
+  }
+  
+  .expedition-checklist {
+      grid-template-columns: 1fr;
+  }
+  
+  .checklist-title {
+      grid-column: span 1;
+  }
+  
+  .button-group {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+  }
+  
+  .expedition-button {
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 24px;
+  }
+  
+
+  .landing-description {
+  font-size: 1.11rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  color: var(--ink-dark);
+  position: relative;
+  font-weight: 500;
+}
+
+/* Expedition Checklist */
+.expedition-checklist {
+  background: rgba(214, 201, 165, 0.6);
+  border: 1px solid var(--parchment-darker);
+  border-radius: 8px;
+  padding: 18px;
+  margin: 10px;
+  text-align: left;
+  position: relative;
+  box-shadow: inset 0 0 10px rgba(184, 168, 138, 0.3);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 20px;
+}
+
+.checklist-title {
+  font-family: 'Cinzel Decorative', cursive;
+  color: var(--ink-dark);
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--parchment-darker);
+  padding-bottom: 8px;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  grid-column: span 2;
+  text-align: center;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: var(--ink-dark);
+  font-weight: 500;
+}
+
+/* Buttons */
+.button-group {
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.expedition-button {
+  padding: 10px 25px;
+}
+
+}
+
+/* Responsive adjustments */
+@media (max-width: 575px) {
+  .landing-content {
+      padding: 25px 25px;
+      max-width: 75%;
+      margin: 0 10px;
+  }
+  
+  .landing-title {
+      font-size: 1.7rem;
+  }
+  
+  .landing-subtitle {
+      font-size: 1.2rem;
+  }
+
+  .landing-description {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  font-weight: 500;
+}
+  
+  .expedition-checklist {
+      grid-template-columns: 1fr;
+  }
+  
+  .checklist-title {
+      grid-column: span 1;
+      font-size: 0.8rem;
+  }
+  
+  .button-group {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+  }
+  
+  .expedition-button {
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 24px;
+  }
+  
+
+/* Expedition Checklist */
+.expedition-checklist {
+  background: rgba(214, 201, 165, 0.6);
+  border: 1px solid var(--parchment-darker);
+  border-radius: 8px;
+  padding: 5px;
+  margin: 10px;
+  text-align: left;
+  position: relative;
+  box-shadow: inset 0 0 10px rgba(184, 168, 138, 0.3);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 20px;
+}
+
+.checklist-title {
+  font-family: 'Cinzel Decorative', cursive;
+  color: var(--ink-dark);
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--parchment-darker);
+  padding-bottom: 8px;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  grid-column: span 2;
+  text-align: center;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+  color: var(--ink-dark);
+  font-weight: 500;
+}
+
+/* Buttons */
+.button-group {
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.expedition-button {
+  padding: 8px 20px;
+}
+
+.map-content {
+  max-width: 80%;
+  max-height: 80%;
+}
+
+
+
+}
+
+/* Responsive adjustments */
+@media (max-width: 475px) {
+  .landing-content {
+      padding: 25px 25px;
+      max-width:70%;
+      margin: 10px 10px;
+  }
+  
+  .landing-title {
+      font-size: 1.5rem;
+  }
+  
+  .landing-subtitle {
+      font-size: 1.1rem;
+  }
+
+  .landing-description {
+  font-size: 0.9rem;
+}
+  
+  .expedition-checklist {
+      display: none;
+  }
+  
+  .checklist-title {
+      grid-column: span 1;
+      font-size: 0.8rem;
+  }
+  
+  .button-group {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+  }
+  
+  .expedition-button {
+      width: 70%;
+      max-width: 280px;
+      padding: 14px 24px;
+      font-size: 1rem;
+  }
+  
+/* Buttons */
+.button-group {
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.expedition-button {
+  padding: 8px 20px;
+}
+
+.map-content {
+  max-width: 70%;
+  max-height: 70%;
+}
+
+
+}

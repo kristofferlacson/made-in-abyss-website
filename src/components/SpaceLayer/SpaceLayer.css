@@ -1,0 +1,17 @@
+/* SpacerLayer.css */
+.spacer-layer {
+  scroll-snap-align: start;
+  position: relative;
+  height: 10vh; /* Adjust this value to control the space size */
+  overflow: hidden;
+}
+
+.spacer-blackout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  z-index: 1;
+}

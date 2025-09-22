@@ -1,0 +1,281 @@
+
+.sixth-layer-section {
+  min-height: 90vh;
+  min-width: 100vw;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background container - separate from content */
+.background-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.sixth-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Content - positioned above background */
+.sixth-layer-content {
+  width: 100%;
+  height: 100vh;
+  z-index: 3; /* Higher than background */
+  position: relative; /* Needed for z-index to work */
+  overflow: hidden;
+}
+
+/* Parallax elements */
+.parallax-element {
+  position: absolute;
+  z-index: 0;
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, opacity;
+}
+
+/* Initial states for parallax elements */
+.parallax-element:not(.visible) {
+  opacity: 0;
+  transform: translateY(-50px) scale(0.95);
+}
+
+.sixth-parallax-1 {
+  bottom: 0%;
+  left: -15%;
+  width: 90%;
+}
+
+.sixth-parallax-2 {
+
+  width: 100%;
+  right: 0;
+  top: 0;
+}
+
+.sixth-parallax-3 {
+  bottom: -5%;
+  left: 2%;
+  width: 105%;
+
+}
+
+
+/* Visible state with animations */
+.sixth-parallax-element.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sixth-parallax-1.visible {
+  animation: float 12s ease-in-out infinite reverse 1s;
+}
+
+.sixth-parallax-2.visible {
+  animation: float 12s ease-in-out infinite reverse 1s;
+}
+
+.sixth-parallax-3.visible {
+  animation: float 10s ease-in-out infinite reverse 1s;
+}
+
+.sixth-parallax-4.visible {
+  animation: float 14s ease-in-out infinite reverse 1s;
+}
+
+.sixth-parallax-5.visible {
+  animation: float 8s ease-in-out infinite reverse 1.1s;
+}
+
+.content-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 900px;
+  width: 90%;
+  padding: 60px 40px;
+  background: rgba(10, 5, 20, 0.8);
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(114, 9, 183, 0.5);
+  box-shadow: 0 0 30px rgba(114, 9, 183, 0.3);
+  z-index: 4;
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+.content-wrapper:not(.visible) {
+  opacity: 0;
+  transform: translate(-50%, -40%);
+}
+
+.content-wrapper.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.layer-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 40px 20px;
+    width: 85%;
+  }
+  
+  .layer-title {
+    font-size: 2.2rem;
+  }
+  
+  .layer-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .info-columns {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .layer-navigation {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-button {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .parallax-element {
+    display: none; /* Hide parallax elements on mobile for better performance */
+  }
+}
+
+/* Sixth Layer Curse Effects - The Capital of the Unreturned */
+.sixth-layer-section.global-curse-active .sixth-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(60, 0, 30, 0.9) 0%,
+    rgba(90, 0, 40, 0.8) 50%,
+    rgba(120, 0, 50, 0.6) 80%,
+    transparent 100%
+  );
+}
+
+.sixth-layer-section.global-curse-active .parallax-element.visible {
+  animation: sixth-layer-cursed-float 6s ease-in-out infinite;
+  filter: hue-rotate(300deg) brightness(0.6) contrast(1.5);
+}
+
+.sixth-layer-section.global-curse-active .parallax-element:not(.visible) {
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+}
+
+/* Layer 6 Specific Curse Effect - Loss of Humanity */
+.sixth-layer-section.global-curse-active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 50%, rgba(247, 37, 133, 0.2), transparent 40%);
+  animation: sixth-layer-pulse 3s ease-in-out infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.sixth-layer-section.global-curse-active {
+  animation: sixth-layer-distortion 15s linear infinite;
+}
+
+@keyframes sixth-layer-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes sixth-layer-distortion {
+  0% { 
+    filter: hue-rotate(0deg) blur(0px);
+    transform: scale(1);
+  }
+  25% { 
+    filter: hue-rotate(5deg) blur(0.5px);
+    transform: scale(1.001);
+  }
+  50% { 
+    filter: hue-rotate(-5deg) blur(1px);
+    transform: scale(1.002);
+  }
+  75% { 
+    filter: hue-rotate(3deg) blur(0.7px);
+    transform: scale(1.001);
+  }
+  100% { 
+    filter: hue-rotate(0deg) blur(0px);
+    transform: scale(1);
+  }
+}
+
+@keyframes sixth-layer-cursed-float {
+  0% {
+    transform: translateY(0) rotate(0deg) skew(0deg, 0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(2deg) skew(1deg, 0deg);
+  }
+  66% {
+    transform: translateY(5px) rotate(-2deg) skew(-1deg, 1deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) skew(0deg, 0deg);
+  }
+}
